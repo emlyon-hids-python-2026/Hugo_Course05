@@ -1,0 +1,17 @@
+[project]
+name = "hugo-course5"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Hugo ALARCON", email = "hugo.alarcon@edu.em-lyon.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+hugo-course5 = "hugo_course5:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
