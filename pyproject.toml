@@ -7,7 +7,15 @@ authors = [
     { name = "Hugo ALARCON", email = "hugo.alarcon@edu.em-lyon.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.0",
+    "ruff>=0.17.2",
+    "scikit-learn>=1.9.1",
+    "streamlit>=1.66.1",
+]
 
 [project.scripts]
 hugo-course5 = "hugo_course5:main"
