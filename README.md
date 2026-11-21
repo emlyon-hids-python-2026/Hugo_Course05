@@ -5,7 +5,7 @@ Short description of the project: what it does and why.
 ## Installation
 
 ```bash
-git clone <repository-url>
+git clone
 cd Hugo_Course5
 uv sync
 ```
