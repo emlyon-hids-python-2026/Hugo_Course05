@@ -126,4 +126,57 @@ print(
     f"Total Sales for France represent {Sales_France_percentage:.2f}% of the total sales"
 )
 
+
+#%% Create a disctionary to store the analysis results
+dict_analysis = {
+"how many lines are in Sales_MedicStore_part1.csv": df_sales1.shape[0],
+"how many lines are in Sales_MedicStore_part2.csv": df_sales2.shape[0],
+"how many lines are in Mapping.xlsx": df_mapping.shape[0],
+"how many orders do we have": df_final["Order ID"].nunique(),
+"what is the total sales amount": total_sales,
+"What is the total Sales for France": Sales_France,
+"How much does the total Sales for France represent compare to the total global Sales": Sales_France_percentage
+}
+# Convert the dictionary to a DataFrame for better visualization
+df_analysis = pd.DataFrame(list(dict_analysis.items()), columns=['Question', 'Answer'])
+df_analysis
+
+#%%
+#Export the analysis results to an Excel file
+df_analysis.to_excel("../data/Analysis_Results.xlsx", index=False)
+
+
+#%%
+#Exporting the final dataframe to an Excel file
+df_final.to_excel("../data/Final_Sales_Data.xlsx", index=False)
+
+#%%
+#Exporting tables of technical analysis to an Excel file
+dict_technical_analysis={
+    "What is the number of lines and columns in our original datasets and in our final dataset ?": {
+        "Sales_MedicStore_part1.csv": df_sales1.shape,
+        "Sales_MedicStore_part2.csv": df_sales2.shape,
+        "Mapping.xlsx": df_mapping.shape,
+        "Final Dataset": df_final.shape},
+    "What are the column names in the final dataset ?": df_final.columns,
+    "What are the top 5 lines of the final dataset ?": df_final.head(5),
+    "What are the last 5 lines of the final dataset ?": df_final.tail(5),
+    "What are the general statistics of the final dataset ?": df_final
+}
+df_technical_analysis= pd.DataFrame(list(dict_technical_analysis.items()), columns=['Question', 'Answer'])
+df_technical_analysis.to_excel("../data/Technical_Analysis_Results.xlsx", index=False)
+df_technical_analysis
+
+#%%
+dict_business_analysis={
+    "What is the number of orders ?": df_final["Order ID"].nunique(),
+    "What is the total sales amount ?": total_sales,
+    "What are the top 3 customers by number of purchases by quantity ?": df_final["Customer Name"].value_counts().head(3).to_dict(),
+    "What is the total Sales for France ?": Sales_France,
+    "How much does the total Sales for France represent compare to the total global Sales ?": Sales_France_percentage
+}
+df_business_analysis= pd.DataFrame(list(dict_business_analysis.items()), columns=['Question', 'Answer'])
+df_business_analysis.to_excel("../data/Business_Analysis_Results.xlsx", index=False)
+df_business_analysis
+
 # %%

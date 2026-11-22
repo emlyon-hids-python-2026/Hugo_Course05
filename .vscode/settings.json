@@ -15,7 +15,7 @@
     },
 
     // --- Python ---
-    "python.defaultInterpreterPath": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "python.defaultInterpreterPath": "/Users/hugo/.local/share/uv/python/cpython-3.14-macos-aarch64-none/bin/python3.14",
     // --- Uncomment for Windows User ---
     // "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
     "python.terminal.activateEnvironment": false,
